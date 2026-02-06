@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S ORIGINAL - Our Love Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;800&family=Noto+Serif+Bengali:wght@300;400;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --netflix-black: #141414;
+            --netflix-dark: #0a0a0a;
+            --netflix-red: #E50914;
+            --text-white: #ffffff;
+            --text-gray: #e5e5e5;
+            --text-dim: #b3b3b3;
+            --hover-glow: rgba(229, 9, 20, 0.3);
+            --card-bg: #181818;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--netflix-black);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Bengali text */
+        .bengali-text {
+            font-family: 'Noto Serif Bengali', serif;
+            line-height: 2.2;
+            font-size: 19px;
+        }
+
+        .bengali-title {
+            font-family: 'Noto Serif Bengali', serif;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        /* Urdu text */
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            line-height: 2.5;
+            font-size: 22px;
+            direction: rtl;
+            text-align: right;
+        }
+
+        /* Translation button */
+        .translate-btn {
+            background: var(--netflix-red);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .translate-btn:hover {
+            background: #f40612;
+            box-shadow: 0 0 20px var(--hover-glow);
+            transform: scale(1.05);
+        }
+
+        .translation {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--netflix-red);
+        }
+
+        .translation.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        /* Intro Animation */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOut 1s ease 3.5s forwards;
+        }
+
+        .intro-logo {
+            font-size: 220px;
+            font-weight: bold;
+            color: var(--netflix-red);
+            font-family: 'Bebas Neue', cursive;
+            animation: logoPulse 2.5s ease-in-out;
+            text-shadow: 0 0 60px rgba(229, 9, 20, 0.8);
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); opacity: 0; }
+            40%, 60% { transform: scale(1.2); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* Valentine Prompt Screen */
+        #valentine-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), 
+                        radial-gradient(circle at center, rgba(229,9,20,0.15), transparent 70%);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9998;
+            animation: screenFadeIn 0.6s ease;
+        }
+
+        #valentine-screen.active {
+            display: flex;
+        }
+
+        @keyframes screenFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .valentine-content {
+            text-align: center;
+            max-width: 700px;
+            padding: 60px 40px;
+        }
+
+        .brand-tag {
+            font-size: 13px;
+            letter-spacing: 4px;
+            color: var(--netflix-red);
+            margin-bottom: 40px;
+            font-weight: 700;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .valentine-title {
+            font-size: 68px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            color: var(--text-white);
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.5s forwards;
+        }
+
+        .valentine-subtitle {
+            font-size: 18px;
+            color: var(--text-dim);
+            margin-bottom: 50px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.7s forwards;
+        }
+
+        .valentine-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.9s forwards;
+        }
+
+        .btn {
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 4px;
+        }
+
+        .btn-yes {
+            background: var(--netflix-red);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background: #f40612;
+            box-shadow: 0 0 30px var(--hover-glow);
+            transform: scale(1.05);
+        }
+
+        .btn-no {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .btn-no:hover {
+            border-color: var(--netflix-red);
+            color: var(--netflix-red);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--card-bg);
+            padding: 50px 70px;
+            border-radius: 6px;
+            z-index: 10000;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+            text-align: center;
+            animation: modalPop 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @keyframes modalPop {
+            0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .modal h2 {
+            font-size: 40px;
+            color: var(--netflix-red);
+            margin-bottom: 20px;
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+        }
+
+        .modal p {
+            font-size: 17px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Acceptance Screen */
+        #acceptance-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(20,20,20,0.95));
+            z-index: 9997;
+            align-items: center;
+            justify-content: center;
+            animation: screenFadeIn 0.6s ease;
+        }
+
+        #acceptance-screen.active {
+            display: flex;
+        }
+
+        .acceptance-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 60px;
+        }
+
+        .acceptance-title {
+            font-size: 80px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            font-family: 'Bebas Neue', cursive;
+            background: linear-gradient(45deg, var(--netflix-red), #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .acceptance-subtitle {
+            font-size: 24px;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+            font-weight: 400;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .acceptance-cta {
+            background: var(--netflix-red);
+            color: white;
+            padding: 22px 70px;
+            font-size: 22px;
+            border: none;
+            cursor: pointer;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 4px;
+            font-family: 'Bebas Neue', cursive;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .acceptance-cta:hover {
+            background: #f40612;
+            box-shadow: 0 0 40px var(--hover-glow);
+            transform: scale(1.05);
+        }
+
+        /* Main Content */
+        #main-content {
+            display: none;
+            opacity: 0;
+            animation: contentFadeIn 1s ease forwards;
+        }
+
+        #main-content.active {
+            display: block;
+        }
+
+        @keyframes contentFadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, transparent 100%);
+        }
+
+        .navbar.scrolled {
+            background: rgba(20, 20, 20, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 20px 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--netflix-red);
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(229, 9, 20, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--netflix-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--netflix-red);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(20,20,20,1)), 
+                        radial-gradient(circle at top right, rgba(229,9,20,0.2), transparent 60%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%23141414" width="100" height="100"/><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.05"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 40px;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--netflix-red);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .hero-title {
+            font-size: 110px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            line-height: 1;
+            font-family: 'Bebas Neue', cursive;
+            text-shadow: 0 4px 30px rgba(229,9,20,0.4);
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .play-btn {
+            background: var(--netflix-red);
+            color: white;
+            padding: 20px 60px;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            font-family: 'Bebas Neue', cursive;
+        }
+
+        .play-btn:hover {
+            background: #f40612;
+            box-shadow: 0 0 40px var(--hover-glow);
+            transform: scale(1.05);
+        }
+
+        /* Content Rows */
+        .content-section {
+            padding: 80px 60px;
+            min-height: auto;
+        }
+
+        .row-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--text-white);
+            padding-left: 4px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 70px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+            z-index: 10;
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #1a1a1a, #2f2f2f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: var(--text-dim);
+            font-weight: 400;
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-size: 20px;
+            color: #000;
+        }
+
+        .card:hover .play-icon {
+            opacity: 1;
+        }
+
+        .progress-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--netflix-red);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .card.watched .progress-indicator {
+            width: 100%;
+        }
+
+        .card.watching .progress-indicator {
+            width: 65%;
+        }
+
+        /* Story Overlay */
+        .story-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--netflix-dark);
+            z-index: 2000;
+            display: none;
+            overflow-y: auto;
+            animation: overlaySlide 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes overlaySlide {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .story-overlay.active {
+            display: block;
+        }
+
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 120px 60px 80px;
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 30px;
+            right: 60px;
+            font-size: 45px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 2001;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--netflix-red);
+        }
+
+        .story-title {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+        }
+
+        .story-subtitle {
+            font-size: 18px;
+            color: var(--text-dim);
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .story-text {
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .story-text strong {
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--netflix-red);
+            width: 0%;
+            z-index: 2002;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px var(--netflix-red);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 64px; }
+            .valentine-title { font-size: 48px; }
+            .intro-logo { font-size: 140px; }
+            .navbar { padding: 20px 30px; }
+            .content-section { padding: 60px 30px; }
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            .story-content {
+                padding: 100px 30px 60px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .bengali-text {
+                font-size: 17px;
+                line-height: 2;
+            }
+            .urdu-text {
+                font-size: 19px;
+                line-height: 2.2;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Intro Screen -->
+    <div id="intro-screen">
+        <div class="intro-logo">S</div>
+    </div>
+
+    <!-- Valentine Prompt Screen -->
+    <div id="valentine-screen">
+        <div class="valentine-content">
+            <div class="brand-tag">S ORIGINAL</div>
+            <h1 class="valentine-title">Will you be my Valentine?</h1>
+            <p class="valentine-subtitle">A story based on true feelings.</p>
+            <div class="valentine-buttons">
+                <button class="btn btn-yes" onclick="acceptValentine()">YES</button>
+                <button class="btn btn-no" id="noBtn" onmouseenter="moveNoButton(event)" onmousemove="moveNoButton(event)" onclick="showModal()">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="wrongModal">
+        <h2>Wrong Answer.</h2>
+        <p>This choice is not available.</p>
+    </div>
+
+    <!-- Acceptance Screen -->
+    <div id="acceptance-screen">
+        <div class="acceptance-content">
+            <h1 class="acceptance-title">Congratulations ❤️</h1>
+            <p class="acceptance-subtitle">You have unlocked an S Original.</p>
+            <button class="acceptance-cta" onclick="showMainContent()">
+                ▶ Play Our Story
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Navbar -->
+        <nav class="navbar" id="navbar">
+            <div class="logo">S</div>
+            <div class="nav-links">
+                <a onclick="scrollToSection('hero')">Our Story</a>
+                <a onclick="scrollToSection('memories')">Memories</a>
+                <a onclick="scrollToSection('poetry')">Poetry</a>
+                <a onclick="scrollToSection('pictures')">Pictures</a>
+                <a onclick="scrollToSection('future')">Future</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="hero-tag">S ORIGINAL</div>
+                <h1 class="hero-title">Our Love Story</h1>
+                <p class="hero-subtitle">A cinematic journey through moments that changed everything</p>
+                <button class="play-btn" onclick="scrollToSection('continue-watching')">
+                    ▶ Continue Watching
+                </button>
+            </div>
+        </section>
+
+        <!-- Continue Watching Row -->
+        <section class="content-section" id="continue-watching">
+            <h2 class="row-title">Continue Watching</h2>
+            <div class="cards-container">
+                <div class="card watching" onclick="showStory('meeting')">
+                    <div class="card-image">
+                        💕
+                        <div class="play-icon">▶</div>
+                        <div class="progress-indicator"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">The First Meeting</div>
+                        <div class="card-subtitle">Episode 1 • 12m</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showStory('october')">
+                    <div class="card-image">
+                        ✨
+                        <div class="play-icon">▶</div>
+                        <div class="progress-indicator"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">The Moment I Fell</div>
+                        <div class="card-subtitle">Episode 2 • 10m</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showStory('memories')">
+                    <div class="card-image">
+                        💫
+                        <div class="play-icon">▶</div>
+                        <div class="progress-indicator"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Favorite Memories</div>
+                        <div class="card-subtitle">Episode 3 • 15m</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="row-title">The First Meeting</h2>
+            <div class="cards-container">
+                <div class="card" onclick="showStory('meeting')">
+                    <div class="card-image">
+                        💕
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">When Time Stood Still</div>
+                        <div class="card-subtitle">The day everything changed</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="row-title">October 15th, 2024</h2>
+            <div class="cards-container">
+                <div class="card" onclick="showStory('october')">
+                    <div class="card-image">
+                        ✨
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">The Moment I Fell</div>
+                        <div class="card-subtitle">Forever etched in my heart</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="row-title" id="memories">Favorite Memories</h2>
+            <div class="cards-container">
+                <div class="card" onclick="showStory('firstdate')">
+                    <div class="card-image">
+                        🍜
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Our First Date</div>
+                        <div class="card-subtitle">Thukpa and sauces</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showStory('birthday')">
+                    <div class="card-image">
+                        🎂
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">The Birthday Cake That Never Was</div>
+                        <div class="card-subtitle">A dog and a heart</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showStory('everymoment')">
+                    <div class="card-image">
+                        💫
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Every Moment Between</div>
+                        <div class="card-subtitle">The ordinary made sacred</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="row-title" id="poetry">Bengali Love Poetry</h2>
+            <p style="color: var(--text-dim); font-size: 15px; margin-bottom: 20px; font-style: italic;">Words that speak to our souls - ভালোবাসার কবিতা</p>
+            <div class="cards-container">
+                <div class="card" onclick="showPoem('rabindranath1')">
+                    <div class="card-image">
+                        📖
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title bengali-title">আমি তোমায় যত শুনিয়েছিলেম গান</div>
+                        <div class="card-subtitle">Rabindranath Tagore</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPoem('rabindranath2')">
+                    <div class="card-image">
+                        💝
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title bengali-title">তুমি কেমন করে গান করো হে গুণী</div>
+                        <div class="card-subtitle">Rabindranath Tagore</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPoem('jibanananda')">
+                    <div class="card-image">
+                        🌙
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title bengali-title">বনলতা সেন</div>
+                        <div class="card-subtitle">Jibanananda Das</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPoem('sukumar')">
+                    <div class="card-image">
+                        ❤️
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title bengali-title">খুকী ও কাঠবেড়ালী</div>
+                        <div class="card-subtitle">Sukumar Ray</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPoem('kazi')">
+                    <div class="card-image">
+                        🌹
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title bengali-title">সাম্যবাদী</div>
+                        <div class="card-subtitle">Kazi Nazrul Islam</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPoem('shankha')">
+                    <div class="card-image">
+                        ✨
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title bengali-title">তোমাকে অভিবাদন, প্রিয়তমা</div>
+                        <div class="card-subtitle">Shankha Ghosh</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="row-title">Urdu Love Poetry</h2>
+            <div class="cards-container">
+                <div class="card" onclick="showPoem('ghalib')">
+                    <div class="card-image">
+                        💫
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Dil Hi To Hai</div>
+                        <div class="card-subtitle">Mirza Ghalib</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPoem('faiz')">
+                    <div class="card-image">
+                        🌹
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Mujh Se Pehli Si Mohabbat</div>
+                        <div class="card-subtitle">Faiz Ahmad Faiz</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPoem('iqbal')">
+                    <div class="card-image">
+                        💝
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Mohabbat</div>
+                        <div class="card-subtitle">Allama Iqbal</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="row-title" id="pictures">Our Moments</h2>
+            <div class="cards-container" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <div class="card" onclick="showPicture('pic1')">
+                    <div class="card-image" style="background-image: url('image1.jpeg'); background-size: cover; background-position: center; height: 400px;">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Among The Bamboo</div>
+                        <div class="card-subtitle">Where Time Stopped</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPicture('pic2')">
+                    <div class="card-image" style="background-image: url('image2.jpeg'); background-size: cover; background-position: center; height: 400px;">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Waterfall Wonder</div>
+                        <div class="card-subtitle">Nature's Embrace</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPicture('pic3')">
+                    <div class="card-image" style="background-image: url('image3.jpeg'); background-size: cover; background-position: center; height: 400px;">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Elegant Evening</div>
+                        <div class="card-subtitle">Dressed in Dreams</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPicture('pic4')">
+                    <div class="card-image" style="background-image: url('image4.jpeg'); background-size: cover; background-position: center; height: 400px;">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Golden Hour</div>
+                        <div class="card-subtitle">Radiant Together</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPicture('pic5')">
+                    <div class="card-image" style="background-image: url('image5.jpeg'); background-size: cover; background-position: center; height: 400px;">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Sunshine & Smiles</div>
+                        <div class="card-subtitle">Pure Joy</div>
+                    </div>
+                </div>
+                <div class="card" onclick="showPicture('pic6')">
+                    <div class="card-image" style="background-image: url('image6.jpeg'); background-size: cover; background-position: center; height: 400px;">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Warm Embrace</div>
+                        <div class="card-subtitle">Love's Language</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="row-title" id="future">Our Future</h2>
+            <div class="cards-container">
+                <div class="card" onclick="showStory('future')" style="grid-column: 1 / -1;">
+                    <div class="card-image" style="height: 300px;">
+                        💍
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">The Only Plan I have Ever Been Sure Of</div>
+                        <div class="card-subtitle">Season Finale • An S Original</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Story Overlay -->
+    <div class="story-overlay" id="storyOverlay">
+        <div class="progress-bar" id="progressBar"></div>
+        <button class="close-btn" onclick="closeStory()">×</button>
+        <div class="story-content" id="storyContent"></div>
+    </div>
+
+    <script>
+        // Intro sequence
+        setTimeout(() => {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('valentine-screen').classList.add('active');
+        }, 4000);
+
+        // No button behavior
+        let noButtonMoves = 0;
+        
+        function moveNoButton(event) {
+            const btn = document.getElementById('noBtn');
+            const btnRect = btn.getBoundingClientRect();
+            
+            // Calculate cursor position
+            let mouseX, mouseY;
+            if (event) {
+                mouseX = event.clientX;
+                mouseY = event.clientY;
+            } else {
+                mouseX = btnRect.left + btnRect.width / 2;
+                mouseY = btnRect.top + btnRect.height / 2;
+            }
+            
+            // Calculate distance to move away from cursor
+            const maxX = window.innerWidth - btn.offsetWidth - 50;
+            const maxY = window.innerHeight - btn.offsetHeight - 50;
+            
+            // Move button away from cursor
+            let newX, newY;
+            
+            // If cursor is coming from left, move right
+            if (mouseX < btnRect.left) {
+                newX = Math.min(btnRect.left + 200, maxX);
+            } else {
+                newX = Math.max(btnRect.left - 200, 50);
+            }
+            
+            // If cursor is coming from top, move down
+            if (mouseY < btnRect.top) {
+                newY = Math.min(btnRect.top + 200, maxY);
+            } else {
+                newY = Math.max(btnRect.top - 200, 50);
+            }
+            
+            // Ensure button stays on screen
+            newX = Math.max(50, Math.min(newX, maxX));
+            newY = Math.max(50, Math.min(newY, maxY));
+            
+            btn.style.position = 'absolute';
+            btn.style.left = newX + 'px';
+            btn.style.top = newY + 'px';
+            noButtonMoves++;
+            
+            if (noButtonMoves > 5) {
+                btn.textContent = 'PLEASE?';
+            }
+            if (noButtonMoves > 10) {
+                btn.textContent = 'PRETTY PLEASE?';
+            }
+        }
+
+        function showModal() {
+            // Prevent clicking NO button
+            event.preventDefault();
+            event.stopPropagation();
+            moveNoButton();
+            document.getElementById('wrongModal').classList.add('active');
+            setTimeout(() => {
+                document.getElementById('wrongModal').classList.remove('active');
+            }, 3000);
+        }
+
+        function acceptValentine() {
+            document.getElementById('valentine-screen').style.display = 'none';
+            document.getElementById('acceptance-screen').classList.add('active');
+        }
+
+        function showMainContent() {
+            document.getElementById('acceptance-screen').style.display = 'none';
+            document.getElementById('main-content').classList.add('active');
+        }
+
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to section
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Story data
+        const stories = {
+            meeting: {
+                title: 'The First Meeting',
+                subtitle: 'When Time Stood Still',
+                text: `I still remember that day as if it were painted in the colors of destiny itself. I was sitting in the mess, deep in discussion about our performance scheduled for the day after tomorrow. We were frantically adding members to our group when suddenly, at the eleventh hour, another name appeared on the list. Frustration bubbled inside me—why this last-minute chaos?
+
+"Who is this person?" I demanded, my voice edged with annoyance.
+
+"Some girl named Soumili," someone replied casually.
+
+Soumili. The name rolled around in my mind like an unfamiliar melody I had never heard before. Then someone added her to our WhatsApp group, and I glanced at her profile picture.
+
+The world stopped.
+
+There she was—this breathtakingly beautiful girl, now part of our group. My heart skipped, but I barely had time to process the feeling before she walked into the discussion room and sat directly across from me. Her long hair cascaded around her shoulders, framing a face that seemed to hold all the beauty in the world. I was completely mesmerized, utterly spellbound.
+
+But even in that magical moment, fear crept in. Her beauty was so overwhelming that I convinced myself it was impossible—that someone like her could never be meant for someone like me. So right there, in the very instant that feeling was born, I rejected it. I pushed it down, buried it deep, never imagining that fate had other plans.`
+            },
+            october: {
+                title: 'The Moment I Fell',
+                subtitle: 'October 15th, 2024',
+                text: `It was Onam—October 15th, 2024—a day forever etched in the deepest chambers of my heart.
+
+I was doing what I always did at events: capturing moments through my camera lens, freezing time in photographs. The celebration was winding down, and people were beginning to drift back to their rooms. But then I saw her.
+
+Soumili stood alone near the big pillar outside her hostel, gazing in my direction. My heart quickened. Was she looking for someone? For me?
+
+I approached her tentatively and waved. She did not respond—did not even seem to recognize me. She was not wearing her glasses, I realized, and could not see me clearly. I walked closer, close enough to see the soft confusion in her eyes.
+
+"Who are you looking for?" I asked gently.
+
+"No one," she replied simply.
+
+And in that moment—that single, perfect, crystalline moment—I fell. Completely, irrevocably, hopelessly in love.
+
+Looking back now, I realize the truth: I had been falling for her all along. What started as harmless flirting had been slowly, secretly transforming into something profound. I just had not realized it until I stood there, close enough to see the world reflected in her eyes, close enough to feel the gravity of her presence pulling me in. The fall had already happened; I was just finally brave enough to acknowledge it.`
+            },
+            firstdate: {
+                title: 'Our First Date',
+                subtitle: 'Thukpa and Love',
+                text: `The Tibetan restaurant. The taste of thukpa for the very first time—bland, unfamiliar, so unlike the spicy food I usually craved. She knew this about me. She knew my preferences, my tastes, the way I liked my food to dance with heat and flavor.
+
+Without me saying a word, she asked for sauces. She mixed them into my thukpa with such care, transforming something ordinary into something special. It was not just about making the dish taste better—it was about making me happy. She did not have to do that. The gesture was small, perhaps insignificant to anyone else, but to me? It was everything. It was the moment I realized what love truly means: someone caring enough to mix sauces into your bland soup, just to see you smile.`
+            },
+            birthday: {
+                title: 'The Birthday Cake That Never Was',
+                subtitle: 'Before We Were Us',
+                text: `This memory lives in the time before we were "us," when we were still just friends dancing around feelings neither of us had voiced.
+
+It was my birthday, and also Ganesh Chaturthi—everyone was busy with the festivities. She handed me her phone and disappeared somewhere. Minutes later, her phone rang. Zomato. They were bringing a cake. My cake. She had ordered it for me.
+
+My heart swelled with something I could not name then. I took the cake and gave it to our friend Gayathri, asking her to keep the secret of how it arrived. That night, after cutting my cake, we were joking and laughing under the stars when suddenly, a stray dog bounded over and devoured what was left of the cake.
+
+I saw her face crumble. She was on the verge of tears.
+
+We were not together then. She did not have "feelings" for me—or so I thought. Yet there she was, heartbroken that a dog had eaten my birthday cake. Who carries that much empathy for someone else? Who feels that deeply for a friend? In that moment, I saw the size of her heart, and I knew—I knew—that this girl was extraordinary.`
+            },
+            everymoment: {
+                title: 'Every Moment Between',
+                subtitle: 'The Sacred Ordinary',
+                text: `But these are just droplets from an ocean. Every smile she has given me, every laugh we have shared, every comfortable silence, every excited conversation—they are all my favorite memories. I could fill libraries with these moments and still have more to tell. With her, even the ordinary becomes sacred. Even a simple walk, a shared meal, a glance across a room—it all matters. It all counts. It all stays with me forever.`
+            },
+            memories: {
+                title: 'Favorite Memories',
+                subtitle: 'The Tapestry of Us',
+                text: `How do you choose favorite stars when the entire sky is breathtaking? Every moment spent with her, every second thinking about her, has woven itself into the tapestry of my most cherished memories. But if I must pull threads from this infinite fabric, let me share these stories of love, laughter, and the extraordinary girl who changed my world forever.`
+            },
+            future: {
+                title: 'Our Future',
+                subtitle: 'The Only Plan I have Ever Been Sure Of',
+                text: `I have always been a planner. I map out contingencies, prepare for every possible scenario. Plan A, Plan B, Plan C—I have lived my life with safety nets carefully woven beneath every dream.
+
+But with her? I have only one plan.
+
+To love her. To build a life with her. That is it. That is the whole plan, and somehow, it is the only plan I have ever been completely certain of.
+
+I do not have a checklist of conditions for happiness anymore. Big house or small apartment? Children or just the two of us? It does not matter. Happiness is not a destination I will reach if certain boxes get checked. Happiness is her. Happiness is waking up beside her, sharing morning coffee, hearing her laugh at my terrible jokes, holding her hand while we watch the world change around us.
+
+I want to give her everything her heart desires—not because I need to prove something, but because watching her happy is the greatest privilege I could ever know. I want to spend every possible minute with her. I know it is impossible to be together every second, that life has its demands and distances, but if I could? If somehow the universe granted me that wish? I would never tire of her presence. Not in a lifetime. Not in a thousand lifetimes.
+
+Some people search their whole lives for certainty. I found mine the moment she walked into that discussion room and sat across from me. I found mine standing by a pillar on Onam night. I found mine in sauces mixed into bland thukpa.
+
+I found mine in her.
+
+And that is the only plan I will ever need.
+
+Every love story is beautiful, but ours is my favorite.`
+            }
+        };
+
+        // Bengali Poetry data
+        const poems = {
+            rabindranath1: {
+                title: 'আমি তোমায় যত শুনিয়েছিলেম গান',
+                subtitle: 'Rabindranath Tagore',
+                isBengali: true,
+                text: `আমি তোমায় যত শুনিয়েছিলেম গান,
+গেয়েছিলেম যত ব্যথা অভিমান
+আজি তপ্ত দুপুরে তোমার দুয়ারে
+কেন যে মিছে মনে পড়ে
+সে কথা যা বলিনি কভু
+সে গান যা গাহিনি কভু
+সেই মনে পড়ে।
+
+তোমার ক'রে যাহা পাই নাই কভু,
+মোর মনে যাহা নাহি জানি
+সেই তব হেরা ধনরত্ন
+হে আমার প্রিয় রানী
+আজি আমার বুকের কোণে
+চুপে চুপে লুকিয়ে আছে
+রাগ ক'রে।`,
+                translation: `All the songs I sang to you,
+All the pain and pride I expressed through them—
+On this scorching afternoon at your door,
+Why do I remember in vain
+Those words I never spoke,
+Those songs I never sang—
+Those are what I recall.
+
+What I never received from you,
+What I never knew in my heart—
+Those are your lost treasures,
+O my beloved queen,
+Today in the corner of my heart,
+They hide quietly,
+In silent resentment.`
+            },
+            rabindranath2: {
+                title: 'তুমি কেমন করে গান করো হে গুণী',
+                subtitle: 'Rabindranath Tagore',
+                isBengali: true,
+                text: `তুমি কেমন করে গান করো হে গুণী,
+আমি অবাক হয়ে শুনি কেবল শুনি!
+ঘরেতে থাকি গো ভাই, মন বহিবারে চায়,
+মন পোড়ে মন জ্বলে কেন দহন লাগিল প্রাণে
+যেন এ জগতখানা আলো করে দেখা দেয়
+তোমার আলোর বন্যা মনের মধ্যে গিয়ে।
+
+জীবনদেবতা পায় বরমাল্য তার গলায়,
+আমি তার চরণ পরে রাখি ধূলি-মাখা মাথা।
+গান গেয়ে দাও তাই হৃদয় ভরিয়া দাও,
+হে মহাজীবনের কবি,
+তোমার সে অমৃত-বাণী
+শুনাও আর শুনাও শুনাও।`,
+                translation: `How do you sing, O talented one,
+I listen in wonder, just listen!
+While staying at home, my heart wants to wander,
+My heart burns, my heart blazes—why this fire in my soul?
+As if this whole world appears illuminated,
+When your flood of light enters my heart.
+
+The deity of life receives a garland around its neck,
+I lay my dust-covered head at its feet.
+So keep singing, fill my heart,
+O poet of the great life,
+Let me hear your nectar-like words
+Again and again and again.`
+            },
+            jibanananda: {
+                title: 'বনলতা সেন',
+                subtitle: 'Jibanananda Das',
+                isBengali: true,
+                text: `হাজার বছর ধরে আমি পথ হাঁটিতেছি পৃথিবীর পথে,
+সিংহল সমুদ্র থেকে নিশীথের অন্ধকারে মালয় সাগরে
+অনেক ঘুরেছি আমি; বিম্বিসার অশোকের ধূসর জগতে
+সেখানে ছিলাম আমি; আরো দূর অন্ধকারে বিদর্ভ নগরে;
+আমি ক্লান্ত প্রাণ এক, চারিদিকে জীবনের সমুদ্র সফেন,
+আমারে দুদণ্ড শান্তি দিয়েছিল নাটোরের বনলতা সেন।
+
+চুল তার কবেকার অন্ধকার বিদিশার নিশা,
+মুখ তার শ্রাবস্তীর কারুকার্য; অতিদূর সমুদ্রের 'পর
+হাল ভেঙে যে-নাবিক হারায়েছে দিশা;
+সবুজ ঘাসের দেশ যখন সে চোখে দেখে দারুচিনি-দ্বীপের ভিতর,
+তেমনি দেখেছি তারে অন্ধকারে; বলেছে সে, 'এতদিন কোথায় ছিলেন?'
+নাটোরের বনলতা সেন।`,
+                translation: `For a thousand years I have walked the paths of this earth,
+From the seas of Ceylon to the Malay seas in midnight's darkness,
+I have wandered much; in the gray world of Bimbisara and Ashoka
+I was there; even farther in darkness in the city of Vidarbha;
+I am a weary soul, surrounded by the foaming ocean of life,
+Banalata Sen of Natore gave me a moment of peace.
+
+Her hair is like the darkness of Vidisha's ancient night,
+Her face is like the art of Shravasti; when a sailor
+Who has lost his way on the distant ocean
+Sees the green land of the cinnamon island,
+So I saw her in the darkness; she said, 'Where have you been all this time?'
+Banalata Sen of Natore.`
+            },
+            sukumar: {
+                title: 'খুকী ও কাঠবেড়ালী',
+                subtitle: 'Sukumar Ray',
+                isBengali: true,
+                text: `গোধূলি লগনে একটি খুকী
+আর একটি কাঠবেড়ালী
+দু'জনে খেলতে ছিল
+গাছতলে ঝরা পাতায় মাখামাখি।
+
+খুকী বলছে, 'তোমায় আমি
+ভালোবাসি ভাই।'
+কাঠবেড়ালী বলছে, 'আমিও
+তোমায় ভালোবাসি বাই!'
+
+দুজনে মিলে হাতে হাত মিলিয়ে
+নাচছিল গান গেয়ে,
+সন্ধ্যা নামলো, তারা উঠলো,
+চাঁদ উঠলো হেসে।`,
+                translation: `At twilight, a little girl
+And a squirrel
+Were playing together
+Among the fallen leaves beneath the tree.
+
+The girl said, 'I
+Love you, brother.'
+The squirrel said, 'I too
+Love you, sister!'
+
+Holding hands together,
+They danced and sang,
+Evening fell, stars rose,
+The moon rose smiling.`
+            },
+            kazi: {
+                title: 'সাম্যবাদী - প্রেমের অংশ',
+                subtitle: 'Kazi Nazrul Islam',
+                isBengali: true,
+                text: `গাহি সাম্যের গান-
+মানুষের চেয়ে বড় কিছু নাই, নহে কিছু মহীয়ান!
+নাই দেশ-কাল-পাত্রের ভেদ, অভেদ ধর্ম জাতি,
+সব দেশে, সব কালে, ঘরে ঘরে তিনি মানুষের জ্ঞাতি।
+
+জাতের নামে বজ্জাতি সব জাত-জালিয়াৎ খেলছে জুয়া,
+ছেলে ভুলানো ছড়া কথা, মানুষ ভজলে হবে কি মানুষ?
+সাম্যের গান গাই-
+আমার চক্ষে পুরুষ-রমণী কোনো ভেদাভেদ নাই!`,
+                translation: `I sing the song of equality—
+There is nothing greater than humanity, nothing more glorious!
+There is no difference of place, time, or person, no difference of religion or caste,
+In all lands, in all times, in every home, He is the kinsman of humanity.
+
+In the name of caste, all these villains and frauds are gambling,
+Nursery rhymes to deceive children—will worshiping humanity make one human?
+I sing the song of equality—
+In my eyes, there is no difference between man and woman!`
+            },
+            shankha: {
+                title: 'তোমাকে অভিবাদন, প্রিয়তমা',
+                subtitle: 'Shankha Ghosh',
+                isBengali: true,
+                text: `তোমাকে অভিবাদন, প্রিয়তমা,
+এই নীল আকাশের নিচে,
+এই সবুজ পৃথিবীর বুকে।
+তোমার চোখে আমি দেখি
+অনন্ত প্রশান্তি,
+তোমার মুখে শুনি
+শান্তির বাণী।
+
+তুমি আমার জীবনের
+প্রথম আলো,
+তুমি আমার হৃদয়ের
+শেষ গান।
+তোমায় ভালোবাসি
+এই জীবনে,
+তোমায় ভালোবাসব
+পরজনমেও।`,
+                translation: `I salute you, beloved,
+Under this blue sky,
+On the bosom of this green earth.
+In your eyes I see
+Infinite peace,
+From your lips I hear
+The message of tranquility.
+
+You are the first light
+Of my life,
+You are the last song
+Of my heart.
+I love you
+In this lifetime,
+I will love you
+In the next life too.`
+            },
+            // Urdu Love Poetry
+            ghalib: {
+                title: 'Dil Hi To Hai Na Sang-o-Khisht',
+                subtitle: 'Mirza Ghalib',
+                isUrdu: false,
+                text: `Dil hi to hai na sang-o-khisht
+Dard se bhar na aaye kyun
+Royenge hum hazaar baar
+Koi hamein sataaye kyun
+
+Dua maangi bahaar hum ne
+Dua ka mausam aaya
+Khazaan mein urte patte dekh ke
+Dil mein gham ka aalam aaya`,
+                translation: `It is just a heart, not stone or brick,
+Why shouldn't it fill with pain?
+I will cry a thousand times,
+Why should anyone torment me?
+
+I prayed for spring to come,
+The season of prayers arrived,
+Seeing the leaves falling in autumn,
+A world of sorrow entered my heart.`
+            },
+            faiz: {
+                title: 'Mujh Se Pehli Si Mohabbat',
+                subtitle: 'Faiz Ahmad Faiz',
+                isUrdu: false,
+                text: `Mujh se pehli si mohabbat meri mehboob na maang
+Main ne samjha tha ke tu hai to darakhshaan hai hayaat
+Tera gham hai to gham-e-dahr ka jhagra kya hai
+Teri soorat se hai aalam mein bahaaron ko sabaat
+Teri aankhon ke siwa duniya mein rakha kya hai
+
+Aur bhi dukh hain zamaane mein mohabbat ke siwa
+Raahaten aur bhi hain wasl ki raahat ke siwa`,
+                translation: `Do not ask of me, my love, that love I once gave you,
+I had thought that you existed, so life was radiant,
+If I have your sorrow, what matter the world's troubles?
+From your face, spring finds permanence in the world,
+What else exists in the world besides your eyes?
+
+There are other sorrows in the world besides love's pain,
+There are other comforts besides the comfort of union.`
+            },
+            iqbal: {
+                title: 'Mohabbat',
+                subtitle: 'Allama Iqbal',
+                isUrdu: false,
+                text: `Mohabbat mein nahin hai mera maqsad ishq baazi
+Idhar aankhon ne dekha idhar dil mein samayi
+
+Tere husn ki duniya mein koi rang nahin
+Tu ne jis ko bhi dekha wohi rang badal gaya
+
+Na pooch shauq se kya haal hai mera
+Jo samajhta hoon woh keh nahin sakta`,
+                translation: `Love is not my goal in romantic games,
+My eyes saw this side, and it settled in my heart.
+
+There is no color in the world of your beauty,
+Whoever you looked at, changed their color.
+
+Do not ask me with enthusiasm what my condition is,
+What I understand, I cannot express.`
+            }
+        };
+
+        // Picture data with poetic lines
+        const pictures = {
+            pic1: {
+                title: 'Among The Bamboo',
+                subtitle: 'Where Time Stopped',
+                image: 'image1.jpeg',
+                poetry: `In the emerald shadows of swaying bamboo,
+Where nature held its breath just for us two,
+Your smile became the sunlight breaking through,
+And in that moment, my whole world was you.
+
+Like bamboo bends but never breaks apart,
+So too is the strength of my devoted heart,
+Through every season, every storm that blew,
+I'd stand here forever, holding onto you.`
+            },
+            pic2: {
+                title: 'Waterfall Wonder',
+                subtitle: 'Nature\'s Embrace',
+                image: 'image2.jpeg',
+                poetry: `Where water cascades in endless flow,
+Like my love for you continues to grow,
+Beside this waterfall, hand in your hand,
+Together we've found our promised land.
+
+The mist that rises, the rainbows it creates,
+Pale next to the magic when our eyes relates,
+In nature's cathedral, so wild and free,
+I found my forever—you and me.`
+            },
+            pic3: {
+                title: 'Elegant Evening',
+                subtitle: 'Dressed in Dreams',
+                image: 'image3.jpeg',
+                poetry: `Draped in elegance, you stand by my side,
+My heart swells with wonder, with love, and with pride,
+In traditional grace, you shine like a star,
+The most beautiful vision, exactly as you are.
+
+This moment captured, frozen in time,
+When you became mine and I became thine,
+Every detail perfect, from your smile to your eyes,
+My beloved queen, my greatest prize.`
+            },
+            pic4: {
+                title: 'Golden Hour',
+                subtitle: 'Radiant Together',
+                image: 'image4.jpeg',
+                poetry: `Bathed in golden light, you glow beside me,
+Your radiance outshines everything I see,
+In yellow like sunshine, in blue like the sea,
+Together we're magic, just you and me.
+
+The way you look at me, it says everything,
+More than words, more than any song I could sing,
+This golden hour captured what we've always known,
+That together, we're never really alone.`
+            },
+            pic5: {
+                title: 'Sunshine & Smiles',
+                subtitle: 'Pure Joy',
+                image: 'image5.jpeg',
+                poetry: `Your yellow dress matches the joy in your eyes,
+The happiness between us that never dies,
+When you smile like this, the whole world lights,
+You turn ordinary days into magical nights.
+
+I lean into you, drawn like moth to flame,
+My love for you will forever be the same,
+In every photograph, in every captured gleam,
+You're more beautiful than any dream.`
+            },
+            pic6: {
+                title: 'Warm Embrace',
+                subtitle: 'Love\'s Language',
+                image: 'image6.jpeg',
+                poetry: `In your arms, I've found my home,
+No matter where life makes us roam,
+This embrace speaks what words cannot say,
+I'll love you more with each passing day.
+
+Your smile, so bright, lights up my soul,
+Being with you makes me whole,
+This simple hug, this moment so true,
+Contains the universe—me and you.`
+            }
+        };
+
+        function showStory(storyKey) {
+            const story = stories[storyKey];
+            const overlay = document.getElementById('storyOverlay');
+            const content = document.getElementById('storyContent');
+            
+            content.innerHTML = `
+                <h1 class="story-title">${story.title}</h1>
+                <p class="story-subtitle">${story.subtitle}</p>
+                <p class="story-text">${story.text.replace(/\n\n/g, '</p><p class="story-text">')}</p>
+            `;
+            
+            overlay.classList.add('active');
+            updateProgressBar();
+        }
+
+        function showPoem(poemKey) {
+            const poem = poems[poemKey];
+            const overlay = document.getElementById('storyOverlay');
+            const content = document.getElementById('storyContent');
+            
+            let textClass = 'story-text';
+            let titleClass = 'story-title';
+            
+            if (poem.isBengali) {
+                textClass = 'bengali-text story-text';
+                titleClass = 'bengali-title story-title';
+            } else if (poem.isUrdu) {
+                textClass = 'urdu-text story-text';
+                titleClass = 'story-title';
+            }
+            
+            const hasTranslation = poem.translation ? true : false;
+            const translateButton = hasTranslation ? `
+                <button class="translate-btn" onclick="toggleTranslation()">Show English Translation</button>
+                <div class="translation" id="translation">
+                    <p class="story-text">${poem.translation.replace(/\n\n/g, '</p><p class="story-text">')}</p>
+                </div>
+            ` : '';
+            
+            content.innerHTML = `
+                <h1 class="${titleClass}">${poem.title}</h1>
+                <p class="story-subtitle">${poem.subtitle}</p>
+                <p class="${textClass}">${poem.text.replace(/\n\n/g, '</p><p class="' + textClass + '">')}</p>
+                ${translateButton}
+            `;
+            
+            overlay.classList.add('active');
+            updateProgressBar();
+        }
+
+        function toggleTranslation() {
+            const translation = document.getElementById('translation');
+            const button = document.querySelector('.translate-btn');
+            
+            if (translation.classList.contains('active')) {
+                translation.classList.remove('active');
+                button.textContent = 'Show English Translation';
+            } else {
+                translation.classList.add('active');
+                button.textContent = 'Hide English Translation';
+            }
+        }
+
+        function showPicture(pictureKey) {
+            const picture = pictures[pictureKey];
+            const overlay = document.getElementById('storyOverlay');
+            const content = document.getElementById('storyContent');
+            
+            content.innerHTML = `
+                <h1 class="story-title">${picture.title}</h1>
+                <p class="story-subtitle">${picture.subtitle}</p>
+                <div style="text-align: center; margin: 30px 0;">
+                    <img src="${picture.image}" alt="${picture.title}" style="max-width: 100%; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+                </div>
+                <p class="story-text" style="font-style: italic; text-align: center; line-height: 2;">${picture.poetry.replace(/\n\n/g, '</p><p class="story-text" style="font-style: italic; text-align: center; line-height: 2;">')}</p>
+            `;
+            
+            overlay.classList.add('active');
+            updateProgressBar();
+        }
+
+        function closeStory() {
+            document.getElementById('storyOverlay').classList.remove('active');
+        }
+
+        function updateProgressBar() {
+            const overlay = document.getElementById('storyOverlay');
+            const progressBar = document.getElementById('progressBar');
+            
+            overlay.addEventListener('scroll', () => {
+                const scrollTop = overlay.scrollTop;
+                const scrollHeight = overlay.scrollHeight - overlay.clientHeight;
+                const progress = (scrollTop / scrollHeight) * 100;
+                progressBar.style.width = progress + '%';
+            });
+        }
+
+    </script>
+</body>
+</html>
